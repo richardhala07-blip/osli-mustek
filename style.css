@@ -96,3 +96,56 @@ input[type=search]{width:100%;padding:12px 14px;border-radius:12px;border:1px so
 .row{display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
 select{padding:6px 8px;border-radius:8px;border:1px solid var(--line);background:var(--bg)}
 input[type=checkbox]{width:22px;height:22px;accent-color:var(--accent)}
+
+/* ---------- úrovně znalosti ---------- */
+:root{ --lv0:#d3d0dc; --lv1:#f08a24; --lv2:#e8b500; --lv3:#7cc456; --lv4:#1f9d55; }
+@media (prefers-color-scheme: dark){ :root{ --lv0:#3b3a48; --lv1:#f59a3e; --lv2:#f2c94c; --lv3:#8fd46a; --lv4:#34b36b; } }
+.lv0{background:var(--lv0)} .lv1{background:var(--lv1)} .lv2{background:var(--lv2)} .lv3{background:var(--lv3)} .lv4{background:var(--lv4)}
+.levelbar{display:flex;gap:2px;height:10px;border-radius:5px;overflow:hidden;background:var(--lv0)}
+.levelbar .lv{min-width:3px}
+.dot.lv0{background:var(--lv0)} .dot.lv1{background:var(--lv1)} .dot.lv2{background:var(--lv2)} .dot.lv3{background:var(--lv3)} .dot.lv4{background:var(--lv4)}
+
+/* ---------- kroky učení ---------- */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.steps span{font-size:12px;text-align:center;padding:6px 4px;border-radius:999px;background:var(--card);border:1px solid var(--line);color:var(--muted)}
+.steps span.now{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+.steps span.past{color:var(--green);border-color:var(--green)}
+.actions.two{display:grid;grid-template-columns:1fr 2fr;gap:10px}
+.sentence{font-size:20px;line-height:1.6;margin:8px 0 0;text-align:center}
+.gap{display:inline-block;padding:0 6px;margin:0 2px;border-bottom:2px solid var(--accent);color:var(--accent);font-weight:600;letter-spacing:.05em}
+.gap.filled{color:var(--green);border-color:var(--green);letter-spacing:0}
+.gap.missed{color:var(--red);border-color:var(--red);letter-spacing:0}
+#kt .meaning{margin:14px 0 4px}
+#t-input{width:100%;font:inherit;font-size:20px;text-align:center;padding:14px;margin-top:14px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--text);outline:none}
+#t-input:focus{border-color:var(--accent)}
+#t-input.ok{border-color:var(--green);background:var(--green-soft)}
+#t-input.bad{border-color:var(--red);background:var(--red-soft);text-decoration:line-through}
+.verdict{font-weight:600;margin:16px 0 4px}
+.verdict.good{color:var(--green)} .verdict.wrong{color:var(--red)}
+.answer-row{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.answer{font-size:26px;font-weight:700}
+.answer-row .ipa{margin:0}
+
+/* ---------- statistiky ---------- */
+.chart-title{margin:0 0 12px;font-size:16px}
+.donut-wrap{position:relative;width:200px;max-width:70%;margin:0 auto}
+.donut-wrap svg{display:block;width:100%;height:auto}
+.donut-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.donut-center span:first-child{font-size:30px;font-weight:700}
+.donut-track{stroke:var(--line)}
+.lvs0{stroke:var(--lv0)} .lvs1{stroke:var(--lv1)} .lvs2{stroke:var(--lv2)} .lvs3{stroke:var(--lv3)} .lvs4{stroke:var(--lv4)}
+.legend{list-style:none;padding:0;margin:16px 0 0;display:flex;flex-direction:column;gap:8px}
+.legend li{display:grid;grid-template-columns:14px 1fr auto 40px;align-items:center;gap:10px;font-size:15px}
+.legend .lcount{text-align:right;font-weight:600}
+.sw{display:inline-block;width:14px;height:14px;border-radius:4px}
+.chart-legend{display:flex;gap:16px;font-size:13px;color:var(--muted)}
+.chart-legend span{display:flex;align-items:center;gap:6px}
+.sw-p{background:var(--accent)} .sw-l{background:var(--lv4)}
+.tip{font-size:13px;color:var(--text);margin:8px 0 4px;min-height:18px}
+#bars{width:100%;height:auto;display:block}
+#bars .grid{stroke:var(--line);stroke-width:1}
+#bars .axis{stroke:var(--muted);stroke-width:1}
+#bars .tick{fill:var(--muted);font-size:10px}
+#bars .bar-p{fill:var(--accent)} #bars .bar-l{fill:var(--lv4)}
+#bars .hit{fill:transparent;cursor:pointer}
+#bars .hit.on{fill:var(--text);fill-opacity:.06}

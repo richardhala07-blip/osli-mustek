@@ -1,5 +1,5 @@
 // Při každé změně souborů aplikace zvyš číslo verze, ať se telefon stáhne novou verzi.
-const CACHE = 'osli-mustek-v3';
+const CACHE = 'osli-mustek-v4';
 const FILES = [
   './', 'index.html', 'style.css', 'app.js', 'words0.js', 'words1.js', 'words2.js', 'manifest.webmanifest',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png'

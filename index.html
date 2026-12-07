@@ -22,14 +22,15 @@
   <!-- DOMŮ -->
   <section id="v-home" class="view">
     <div class="stats">
-      <div class="stat"><span class="n" id="s-due">0</span><span class="l">k opakování</span></div>
+      <div class="stat"><span class="n" id="s-due">0</span><span class="l">k procvičení</span></div>
       <div class="stat"><span class="n" id="s-known">0</span><span class="l">umím</span></div>
       <div class="stat"><span class="n" id="s-new">0</span><span class="l">nových</span></div>
     </div>
-    <div class="progress"><div id="s-bar"></div></div>
+    <div class="levelbar" id="s-bar" role="img"></div>
     <p class="muted center" id="s-text"></p>
     <button class="primary big" id="go-learn">Učit se</button>
     <button class="big" id="go-quiz">Kvíz</button>
+    <button class="big" id="go-stats">Statistiky</button>
     <button class="big" id="go-list">Všechna slovíčka</button>
     <button class="ghost" id="go-settings">Nastavení</button>
     <p class="muted center small" id="install-hint"></p>
@@ -37,6 +38,9 @@
 
   <!-- UČENÍ -->
   <section id="v-learn" class="view" hidden>
+    <div class="steps" id="l-steps">
+      <span data-s="0">1 · Seznámení</span><span data-s="1">2 · Ve větě</span><span data-s="2">3 · Překlad</span>
+    </div>
     <div class="session-bar"><span id="l-count"></span><div class="progress"><div id="l-bar"></div></div></div>
     <div class="card" id="card">
       <div class="card-top">
@@ -45,20 +49,60 @@
         <span class="badge mine" id="c-mine" hidden>tvoje</span>
         <button class="ghost icon" id="c-say" aria-label="Přehrát výslovnost">🔊</button>
       </div>
-      <div class="word" id="c-word"></div>
-      <div class="ipa" id="c-ipa"></div>
-      <div id="c-back" hidden>
+
+      <!-- krok 1: seznámení -->
+      <div id="k1">
+        <div class="word" id="c-word"></div>
+        <div class="ipa" id="c-ipa"></div>
         <div class="meaning" id="c-cz"></div>
         <div id="c-story"></div>
         <p class="label">Příklad</p>
         <p class="example" id="c-ex"></p>
       </div>
+
+      <!-- kroky 2 a 3: psaní -->
+      <div id="kt" hidden>
+        <p class="label" id="t-task"></p>
+        <p class="sentence" id="t-sentence"></p>
+        <div class="meaning" id="t-cz"></div>
+        <p class="muted center small" id="t-hint"></p>
+        <input type="text" id="t-input" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done" placeholder="Napiš anglicky">
+        <p class="err" id="t-err" hidden>Napiš nejdřív odpověď, nebo dej „Nevím“.</p>
+        <div id="t-result" hidden>
+          <p class="verdict" id="t-verdict"></p>
+          <div class="answer-row"><span class="answer" id="t-answer"></span><span class="ipa" id="t-ipa"></span></div>
+          <div id="t-story"></div>
+        </div>
+      </div>
     </div>
-    <div class="actions" id="a-flip"><button class="primary big" id="flip">Ukázat význam</button></div>
-    <div class="actions three" id="a-rate" hidden>
-      <button class="r0" data-r="0">Neumím</button>
-      <button class="r1" data-r="1">Skoro</button>
-      <button class="r2" data-r="2">Umím</button>
+    <div class="actions" id="a-next"><button class="primary big" id="next1">Další</button></div>
+    <div class="actions two" id="a-check" hidden>
+      <button class="ghost" id="t-dunno">Nevím</button>
+      <button class="primary big" id="t-check">Zkontrolovat</button>
+    </div>
+    <div class="actions" id="a-tnext" hidden><button class="primary big" id="t-next">Další</button></div>
+  </section>
+
+  <!-- STATISTIKY -->
+  <section id="v-stats" class="view" hidden>
+    <div class="card">
+      <h3 class="chart-title">Jak moc slovíčka umíš</h3>
+      <div class="donut-wrap">
+        <svg id="donut" viewBox="0 0 200 200" role="img" aria-label="Koláčový graf znalosti slovíček"></svg>
+        <div class="donut-center"><span id="donut-pct"></span><span class="muted small">celkem</span></div>
+      </div>
+      <ul class="legend" id="legend"></ul>
+    </div>
+    <div class="card">
+      <h3 class="chart-title">Posledních 14 dní</h3>
+      <div class="chart-legend"><span><i class="sw sw-p"></i>Procvičeno</span><span><i class="sw sw-l"></i>Naučeno</span></div>
+      <p class="tip" id="bar-tip">Klepni na den a uvidíš čísla.</p>
+      <svg id="bars" viewBox="0 0 340 180" role="img" aria-label="Sloupcový graf procvičených a naučených slovíček za den"></svg>
+    </div>
+    <div class="stats">
+      <div class="stat"><span class="n" id="st-streak">0</span><span class="l">dní v řadě</span></div>
+      <div class="stat"><span class="n" id="st-learned">0</span><span class="l">naučeno celkem</span></div>
+      <div class="stat"><span class="n" id="st-days">0</span><span class="l">dní učení</span></div>
     </div>
   </section>
 
@@ -102,6 +146,7 @@
       <button class="chip on" data-f="all">Vše</button>
       <button class="chip" data-f="known">Umím</button>
       <button class="chip" data-f="learning">Učím se</button>
+      <button class="chip" data-f="mine">Moje</button>
       <button class="chip" data-f="new">Nová</button>
     </div>
     <ul class="list" id="list"></ul>
