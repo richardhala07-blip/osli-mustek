@@ -1,11 +1,11 @@
 'use strict';
-const VERSION = '1.0.0';
+const VERSION = '1.1.0';
 const DAY = 86400000;
 const INTERVALS = [0, 1, 3, 7, 16, 35]; // dny podle "krabičky" (0–5)
 const KNOWN_BOX = 3;
 const KEY = 'osli-mustek-v1';
 
-const WORDS = window.WORDS.map(a => ({ w: a[0], ipa: a[1], pos: a[2], lvl: a[3], cz: a[4], s: a[5], e: a[6] }));
+const WORDS = window.WORDS.map(a => ({ w: a[0], ipa: a[1], pos: a[2], lvl: a[3], cz: a[4], s: a[5], e: a[6], mine: !!a[7] }));
 const BY_W = Object.fromEntries(WORDS.map(x => [x.w, x]));
 
 // ---------- stav ----------
@@ -18,6 +18,7 @@ function load() {
   let s = {};
   try { s = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { s = {}; }
   s.p = s.p || {};
+  s.custom = s.custom || {};
   s.settings = Object.assign({ newPerDay: 10, order: 'list', auto: false }, s.settings);
   s.streak = s.streak || { last: null, n: 0 };
   if (!s.today || s.today.date !== todayStr()) s.today = { date: todayStr(), newDone: 0, extra: 0 };
@@ -55,6 +56,42 @@ function touchStreak() {
 }
 function streakAlive() {
   return S.streak.last === todayStr() || S.streak.last === todayStr(new Date(Date.now() - DAY));
+}
+
+// ---------- vlastní příběhy ----------
+function storyOf(w) { return S.custom[w] || BY_W[w].s; }
+function storyBlock(w) {
+  const box = document.createElement('div');
+  box.className = 'story-box';
+  box.onclick = e => e.stopPropagation();
+  const render = () => {
+    box.innerHTML = '<div class="label-row"><span class="label"></span><button class="ghost icon edit" aria-label="Upravit příběh" title="Napsat vlastní příběh">✏️</button></div><p class="story"></p>';
+    box.querySelector('.label').textContent = S.custom[w] ? 'Tvůj oslí můstek' : 'Oslí můstek';
+    box.querySelector('.story').textContent = storyOf(w);
+    box.querySelector('.story').classList.toggle('own', !!S.custom[w]);
+    box.querySelector('.edit').onclick = edit;
+  };
+  const edit = () => {
+    const own = !!S.custom[w];
+    box.innerHTML = '<p class="label">Tvůj oslí můstek</p><textarea rows="4" class="story-edit"></textarea>' +
+      '<p class="err" hidden>Napiš nejdřív svůj příběh.</p>' +
+      '<div class="edit-actions"><button class="primary save">Uložit</button><button class="cancel">Zrušit</button>' +
+      (own ? '<button class="ghost reset">Vrátit původní</button>' : '') + '</div>';
+    const ta = box.querySelector('textarea');
+    ta.value = storyOf(w);
+    ta.oninput = () => { box.querySelector('.err').hidden = true; };
+    ta.focus();
+    box.querySelector('.save').onclick = () => {
+      const v = ta.value.trim();
+      if (!v) { box.querySelector('.err').hidden = false; return; }
+      if (v === BY_W[w].s) delete S.custom[w]; else S.custom[w] = v;
+      save(); render();
+    };
+    box.querySelector('.cancel').onclick = render;
+    if (own) box.querySelector('.reset').onclick = () => { delete S.custom[w]; save(); render(); };
+  };
+  render();
+  return box;
 }
 
 // ---------- výslovnost ----------
@@ -135,7 +172,8 @@ function nextCard() {
   $('c-word').textContent = x.w;
   $('c-ipa').textContent = x.ipa + ' · ' + x.pos;
   $('c-cz').textContent = x.cz;
-  $('c-story').textContent = x.s;
+  $('c-mine').hidden = !x.mine;
+  $('c-story').replaceChildren(storyBlock(x.w));
   $('c-ex').textContent = x.e;
   $('c-back').hidden = true;
   $('a-flip').hidden = false;
@@ -177,7 +215,7 @@ function rate(r) {
 }
 document.querySelectorAll('#a-rate button').forEach(b => b.onclick = () => rate(+b.dataset.r));
 document.addEventListener('keydown', e => {
-  if (current !== 'learn') return;
+  if (current !== 'learn' || ['TEXTAREA', 'INPUT'].includes(e.target.tagName)) return;
   if (e.key === ' ' || e.key === 'Enter') { if ($('c-back').hidden) { e.preventDefault(); flip(); } }
   if (!$('c-back').hidden && ['1', '2', '3'].includes(e.key)) rate(+e.key - 1);
 });
@@ -240,7 +278,7 @@ function answer(btn, ok) {
     btn.classList.add('bad');
     if (S.p[x.w]) { S.p[x.w].due = Date.now(); S.p[x.w].b = Math.max(0, S.p[x.w].b - 1); save(); }
   }
-  $('q-story').textContent = `${x.w} = ${x.cz}. ${x.s}`;
+  $('q-story').textContent = `${x.w} = ${x.cz}. ${storyOf(x.w)}`;
   $('q-feedback').hidden = false;
   $('q-next').hidden = false;
   $('q-next').textContent = qi + 1 < quiz.length ? 'Další' : 'Výsledek';
@@ -276,9 +314,9 @@ function renderList() {
       const m = li.querySelector('.more');
       if (m) return m.remove();
       const d = document.createElement('div'); d.className = 'more';
-      d.innerHTML = `<div class="muted small"></div><p class="story"></p><p class="example"></p>`;
+      d.innerHTML = `<div class="muted small"></div><div></div><p class="example"></p>`;
       d.children[0].textContent = x.ipa + ' · ' + x.pos;
-      d.children[1].textContent = x.s;
+      d.children[1].replaceWith(storyBlock(x.w));
       d.children[2].textContent = x.e;
       li.appendChild(d);
       say(x.w);

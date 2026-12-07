@@ -53,6 +53,15 @@ button[hidden]{display:none}
 .meaning{text-align:center;font-size:22px;font-weight:600;color:var(--accent);margin:16px 0}
 .label{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin:14px 0 4px}
 .story{background:var(--story);color:var(--story-text);padding:12px 14px;border-radius:12px;margin:0;line-height:1.5;font-size:16px}
+.badge.mine{background:var(--amber-soft);color:var(--amber)}
+.label-row{display:flex;align-items:center;justify-content:space-between;margin:14px 0 4px}
+.label-row .label{margin:0}
+.label-row .edit{padding:2px 8px;font-size:16px}
+.story.own{outline:1.5px dashed var(--accent);outline-offset:-1.5px}
+.story-edit{width:100%;font:inherit;font-size:16px;line-height:1.5;padding:12px;border-radius:12px;border:1.5px solid var(--accent);background:var(--story);color:var(--story-text);resize:vertical}
+.edit-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.edit-actions button{padding:10px 14px}
+.err{color:var(--red);font-size:13px;margin:6px 0 0}
 .example{margin:0;font-style:italic;color:var(--muted);line-height:1.5}
 
 .actions{display:flex;flex-direction:column;gap:10px}
