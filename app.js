@@ -1,5 +1,5 @@
 'use strict';
-const VERSION = '1.1.0';
+const VERSION = '1.2.0';
 const DAY = 86400000;
 const INTERVALS = [0, 1, 3, 7, 16, 35]; // dny podle "krabičky" (0–5)
 const KNOWN_BOX = 3;
@@ -118,6 +118,7 @@ function show(view, push = true) {
   current = view;
   $('title').textContent = TITLES[view];
   $('backBtn').hidden = view === 'home';
+  $('logo').hidden = view !== 'home';
   if (push) history.pushState({ view }, '');
   window.scrollTo(0, 0);
   if (view === 'home') renderHome();
