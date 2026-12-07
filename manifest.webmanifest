@@ -1,0 +1,17 @@
+{
+  "name": "Oslí můstek – anglická slovíčka",
+  "short_name": "Oslí můstek",
+  "description": "Anglická slovíčka B2–C1 s vtipnými příběhy, které ti pomůžou si je zapamatovat.",
+  "lang": "cs",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f6f5fb",
+  "theme_color": "#4f46e5",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

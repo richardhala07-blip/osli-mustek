@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Oslí můstek – anglická slovíčka</title>
+<meta name="theme-color" content="#4f46e5">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <button class="ghost" id="backBtn" aria-label="Zpět" hidden>←</button>
+  <h1 id="title">Oslí můstek</h1>
+  <span class="streak" id="streak" title="Dní v řadě"></span>
+</header>
+
+<main id="app">
+  <!-- DOMŮ -->
+  <section id="v-home" class="view">
+    <div class="stats">
+      <div class="stat"><span class="n" id="s-due">0</span><span class="l">k opakování</span></div>
+      <div class="stat"><span class="n" id="s-known">0</span><span class="l">umím</span></div>
+      <div class="stat"><span class="n" id="s-new">0</span><span class="l">nových</span></div>
+    </div>
+    <div class="progress"><div id="s-bar"></div></div>
+    <p class="muted center" id="s-text"></p>
+    <button class="primary big" id="go-learn">Učit se</button>
+    <button class="big" id="go-quiz">Kvíz</button>
+    <button class="big" id="go-list">Všechna slovíčka</button>
+    <button class="ghost" id="go-settings">Nastavení</button>
+    <p class="muted center small" id="install-hint"></p>
+  </section>
+
+  <!-- UČENÍ -->
+  <section id="v-learn" class="view" hidden>
+    <div class="session-bar"><span id="l-count"></span><div class="progress"><div id="l-bar"></div></div></div>
+    <div class="card" id="card">
+      <div class="card-top">
+        <span class="badge" id="c-lvl"></span>
+        <span class="badge new" id="c-new" hidden>nové</span>
+        <button class="ghost icon" id="c-say" aria-label="Přehrát výslovnost">🔊</button>
+      </div>
+      <div class="word" id="c-word"></div>
+      <div class="ipa" id="c-ipa"></div>
+      <div id="c-back" hidden>
+        <div class="meaning" id="c-cz"></div>
+        <p class="label">Oslí můstek</p>
+        <p class="story" id="c-story"></p>
+        <p class="label">Příklad</p>
+        <p class="example" id="c-ex"></p>
+      </div>
+    </div>
+    <div class="actions" id="a-flip"><button class="primary big" id="flip">Ukázat význam</button></div>
+    <div class="actions three" id="a-rate" hidden>
+      <button class="r0" data-r="0">Neumím</button>
+      <button class="r1" data-r="1">Skoro</button>
+      <button class="r2" data-r="2">Umím</button>
+    </div>
+  </section>
+
+  <!-- HOTOVO -->
+  <section id="v-done" class="view center" hidden>
+    <div class="done-emoji">🎉</div>
+    <h2>Pro dnešek hotovo</h2>
+    <p class="muted" id="d-text"></p>
+    <button class="primary big" id="d-more">Přidat dalších 5 nových</button>
+    <button class="big" id="d-quiz">Dát si kvíz</button>
+    <button class="ghost" id="d-home">Domů</button>
+  </section>
+
+  <!-- KVÍZ -->
+  <section id="v-quiz" class="view" hidden>
+    <div class="session-bar"><span id="q-count"></span><div class="progress"><div id="q-bar"></div></div></div>
+    <div class="card">
+      <p class="label" id="q-dir"></p>
+      <div class="word" id="q-word"></div>
+      <div class="options" id="q-opts"></div>
+      <div id="q-feedback" hidden>
+        <p class="label">Oslí můstek</p>
+        <p class="story" id="q-story"></p>
+      </div>
+    </div>
+    <div class="actions"><button class="primary big" id="q-next" hidden>Další</button></div>
+  </section>
+
+  <section id="v-qdone" class="view center" hidden>
+    <div class="done-emoji" id="qd-emoji"></div>
+    <h2 id="qd-score"></h2>
+    <p class="muted" id="qd-text"></p>
+    <button class="primary big" id="qd-again">Znovu</button>
+    <button class="ghost" id="qd-home">Domů</button>
+  </section>
+
+  <!-- SEZNAM -->
+  <section id="v-list" class="view" hidden>
+    <input type="search" id="search" placeholder="Hledat anglicky nebo česky">
+    <div class="chips" id="filters">
+      <button class="chip on" data-f="all">Vše</button>
+      <button class="chip" data-f="known">Umím</button>
+      <button class="chip" data-f="learning">Učím se</button>
+      <button class="chip" data-f="new">Nová</button>
+    </div>
+    <ul class="list" id="list"></ul>
+  </section>
+
+  <!-- NASTAVENÍ -->
+  <section id="v-settings" class="view" hidden>
+    <label class="row">Nových slovíček denně
+      <select id="set-new"><option>5</option><option>10</option><option>15</option><option>20</option></select>
+    </label>
+    <label class="row">Pořadí nových slovíček
+      <select id="set-order"><option value="list">Podle seznamu</option><option value="random">Náhodně</option></select>
+    </label>
+    <label class="row">Automaticky přečíst slovo
+      <input type="checkbox" id="set-auto">
+    </label>
+    <h3>Záloha pokroku</h3>
+    <p class="muted small">Pokrok se ukládá jen v tomhle zařízení. Přenést ho do jiného zařízení můžeš zálohou.</p>
+    <button id="exp">Stáhnout zálohu</button>
+    <button id="imp">Nahrát zálohu</button>
+    <input type="file" id="imp-file" accept="application/json" hidden>
+    <h3>Reset</h3>
+    <button class="danger" id="reset">Smazat celý pokrok</button>
+    <p class="muted small center" id="ver"></p>
+  </section>
+</main>
+
+<script src="words1.js"></script>
+<script src="words2.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
